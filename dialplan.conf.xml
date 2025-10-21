@@ -1,0 +1,7 @@
+<configuration name="dialplan.conf" description="Dialplan Configuration">
+  <settings>
+    <param name="debug" value="0"/>
+  </settings>
+
+  <X-PRE-PROCESS cmd="include" data="dialplan/default/*.xml"/>
+</configuration>

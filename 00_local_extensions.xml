@@ -1,0 +1,7 @@
+<include>
+  <extension name="Local_Extensions">
+    <condition field="destination_number" expression="^20[0-9][0-9]$">
+      <action application="bridge" data="user/${destination_number}@${domain}"/>
+    </condition>
+  </extension>
+</include>

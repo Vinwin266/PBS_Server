@@ -1,0 +1,36 @@
+
+<profile name="internal">
+<gateways/>
+<aliases/>
+<domains>
+  <!-- parse directory users regardless of domain -->
+  <domain name="all" parse="true"/>
+</domains>
+
+<settings>
+  <!-- Bind to all IPv4 for Docker -->
+  <param name="sip-ip" value="0.0.0.0"/>
+  <param name="rtp-ip" value="0.0.0.0"/>
+
+  <!-- Phones register here -->
+  <param name="sip-port" value="5060"/>
+
+  <!-- Basic routing -->
+  <param name="dialplan" value="XML"/>
+  <param name="context"  value="default"/>
+
+  <!-- Safe, simple media defaults -->
+  <param name="rtp-timer-name" value="soft"/>
+  <param name="inbound-codec-prefs"  value="OPUS,G722,PCMU,PCMA"/>
+  <param name="outbound-codec-prefs" value="OPUS,G722,PCMU,PCMA"/>
+
+  <!-- Don’t require auth to *make* calls between local users -->
+  <param name="auth-calls" value="false"/>
+
+  <!-- Keep presence simple for demo -->
+  <param name="manage-presence" value="false"/>
+
+  <!-- Keep NONCE short-lived -->
+  <param name="nonce-ttl" value="60"/>
+</settings>
+</profile>

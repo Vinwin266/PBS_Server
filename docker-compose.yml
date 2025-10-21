@@ -1,0 +1,14 @@
+services:
+  freeswitch:
+    image: safarov/freeswitch:latest
+    platform: linux/amd64
+    container_name: freeswitch
+    restart: unless-stopped
+    volumes:
+      - ./conf:/etc/freeswitch
+    ports:
+      - "5060:5060/udp"                # SIP internal
+      - "5080:5080/udp"                # SIP external
+      - "5061:5061/tcp"                # SIP-TLS (optional)
+      - "8021:8021/tcp"                # ESL (local only)
+      - "30000-30040:30000-30040/udp"  # RTP window (make sure you set this in conf)
